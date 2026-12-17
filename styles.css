@@ -155,6 +155,12 @@ body.is-setup .app {
   }
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
 .state-mark {
   padding-left: 0.15rem;
   color: var(--muted);
@@ -162,6 +168,47 @@ body.is-setup .app {
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.12em;
+}
+
+.install-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 0.45rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: color 140ms ease-out, opacity 140ms ease-out;
+}
+
+.install-button svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.install-button:active {
+  opacity: 0.55;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .install-button:hover {
+    color: var(--number);
+  }
 }
 
 .info-button {
@@ -193,6 +240,7 @@ body.is-setup .app {
 }
 
 .info-button:focus-visible,
+.install-button:focus-visible,
 .close-button:focus-visible,
 .back-button:focus-visible,
 .edit-button:focus-visible,
@@ -823,6 +871,39 @@ input:focus-visible {
   font-weight: 600;
 }
 
+.install-steps {
+  margin: 0.25rem 0 1rem;
+  padding-left: 1.35rem;
+  color: var(--ink);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.install-steps li {
+  margin-bottom: 0.55rem;
+  padding-left: 0.25rem;
+}
+
+.install-steps li::marker {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.install-steps li:last-child {
+  margin-bottom: 0;
+}
+
+.install-steps strong {
+  font-weight: 600;
+}
+
+.sheet .install-note {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
 .edit-button {
   display: block;
   width: 100%;
@@ -922,6 +1003,10 @@ input:focus-visible {
     height: 40px;
   }
 
+  .install-button {
+    min-height: 40px;
+  }
+
   .eyebrow {
     margin-bottom: 0.25rem;
     font-size: 0.68rem;
@@ -977,6 +1062,7 @@ input:focus-visible {
   }
 
   .info-button,
+  .install-button,
   .close-button,
   .back-button,
   .start-button,

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="56" viewBox="0 0 220 56" role="img" aria-label="Installieren">
+  <title>Installieren</title>
+  <rect x="1" y="1" width="218" height="54" rx="3" fill="#1d34c2"/>
+  <g fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 26v11"/>
+    <path d="M22.5 32.5 27 37l4.5-4.5"/>
+    <path d="M21 19v4"/>
+  </g>
+  <text x="132" y="35" text-anchor="middle" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.2">Installieren</text>
+</svg>

@@ -21,7 +21,15 @@
     <section class="setup-view" id="setupView" aria-labelledby="setupTitle">
       <header class="topbar">
         <span class="state-mark" id="setupMark">DE</span>
-        <button class="back-button" id="cancelSetup" type="button" hidden>Zurück</button>
+        <div class="topbar-actions">
+          <button class="install-button" type="button" aria-haspopup="dialog" aria-controls="installDialog" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M10 3v9m0 0 4-4m-4 4L6 8M4 16h12"/>
+            </svg>
+            <span>Installieren</span>
+          </button>
+          <button class="back-button" id="cancelSetup" type="button" hidden>Zurück</button>
+        </div>
       </header>
 
       <div class="setup-inner">
@@ -80,9 +88,17 @@
     <section class="countdown-view" id="countdownView" aria-labelledby="liveSummary" hidden>
       <header class="topbar">
         <span class="state-mark" id="stateMark">DE</span>
-        <button class="info-button" id="infoButton" type="button" aria-label="So wird gezählt" aria-haspopup="dialog" aria-controls="infoDialog" aria-expanded="false">
-          <span aria-hidden="true">i</span>
-        </button>
+        <div class="topbar-actions">
+          <button class="install-button" type="button" aria-haspopup="dialog" aria-controls="installDialog" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M10 3v9m0 0 4-4m-4 4L6 8M4 16h12"/>
+            </svg>
+            <span>Installieren</span>
+          </button>
+          <button class="info-button" id="infoButton" type="button" aria-label="So wird gezählt" aria-haspopup="dialog" aria-controls="infoDialog" aria-expanded="false">
+            <span aria-hidden="true">i</span>
+          </button>
+        </div>
       </header>
 
       <main class="stage">
@@ -139,6 +155,41 @@
       <button class="edit-button" id="editSetup" type="button">Datum &amp; Bundesland ändern</button>
 
       <p class="source"><a href="https://schulferiendaten.de/" target="_blank" rel="noopener">Schulferien-Daten: schulferiendaten.de</a><span id="dataStand"></span></p>
+    </article>
+  </dialog>
+
+  <dialog class="info-dialog" id="installDialog" aria-labelledby="installTitle" aria-describedby="installLead">
+    <article class="sheet">
+      <header class="sheet-header">
+        <h2 id="installTitle">Als Web-App installieren</h2>
+        <button class="close-button" id="closeInstall" type="button" aria-label="Schließen">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="M4 4l12 12M16 4L4 16"/>
+          </svg>
+        </button>
+      </header>
+
+      <p class="lead" id="installLead">So bleibt der Countdown wie eine eigene App auf dem Home-Bildschirm.</p>
+
+      <div id="installIos">
+        <ol class="install-steps">
+          <li>In Safari auf <strong>Teilen</strong> tippen.</li>
+          <li><strong>Zum Home-Bildschirm</strong> wählen.</li>
+          <li><strong>Hinzufügen</strong> tippen.</li>
+        </ol>
+        <p class="install-note">Danach den Countdown über das neue App-Symbol öffnen.</p>
+      </div>
+
+      <div id="installAndroid" hidden>
+        <ol class="install-steps">
+          <li>Im Browser-Menü auf das Menü-Symbol tippen.</li>
+          <li><strong>App installieren</strong> oder <strong>Zum Startbildschirm hinzufügen</strong> wählen.</li>
+          <li><strong>Installieren</strong> bestätigen.</li>
+        </ol>
+        <p class="install-note">Danach den Countdown über das neue App-Symbol öffnen.</p>
+      </div>
+
+      <p class="install-note" id="installDesktop" hidden>Am Computer reicht der Browser; eine Installation ist nicht nötig.</p>
     </article>
   </dialog>
 

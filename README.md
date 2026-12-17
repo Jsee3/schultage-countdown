@@ -1,8 +1,20 @@
 # Schultage Countdown
 
+<p align="center">
+  <a href="https://jsee3.github.io/schultage-countdown-public/">
+    <img src="assets/install-button.svg" alt="Installieren" width="220" height="56">
+  </a>
+</p>
+
 Schultage Countdown ist eine kleine, installierbare Web-App (PWA) für Schülerinnen und Schüler in Deutschland. Sie zählt die realen Schultage bis zum selbst gewählten letzten Schultag herunter. Wochenenden, Ferien und gesetzliche Feiertage werden für das gewählte Bundesland automatisch ausgelassen.
 
 Unter der großen Tageszahl erscheint außerdem ein Fun-Fact mit einem lockeren Spruch, zum Beispiel: „In dieser Zeit könntest du 252× eine IKEA-MALM-Kommode mit 4 Schubladen allein aufbauen.“ Die 150 Fakten werden zufällig ausgewählt und bei jedem Tageswechsel oder über den Refresh-Button neu berechnet.
+
+## Installation
+
+- **Computer:** Website im Browser öffnen; keine Installation nötig.
+- **iPhone:** Website in Safari öffnen → **Installieren** → **Teilen** → **Zum Home-Bildschirm** → **Hinzufügen**.
+- **Android:** Website öffnen → **Installieren** → **App installieren** oder **Zum Startbildschirm hinzufügen**.
 
 ## Funktionen
 
@@ -14,7 +26,7 @@ Unter der großen Tageszahl erscheint außerdem ein Fun-Fact mit einem lockeren 
 
 ## Hosting
 
-Die App ist eine statische Website ohne Build-Schritt. Einmal unter **Settings → Pages → Deploy from a branch → main / (root)** aktivieren; danach veröffentlicht GitHub Pages die Website automatisch unter `https://jsee3.github.io/schultage-countdown-public/`.
+Die Website läuft über GitHub Pages: [Website öffnen](https://jsee3.github.io/schultage-countdown-public/). Die App ist eine statische Website ohne Build-Schritt; GitHub Pages veröffentlicht direkt aus dem Branch `main` und dem Ordner `/`.
 
 ## Datenquelle
 

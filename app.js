@@ -73,6 +73,21 @@
   const factInfoText = document.getElementById("factInfoText");
   const dataStand = document.getElementById("dataStand");
 
+  const installDialog = document.getElementById("installDialog");
+  const closeInstall = document.getElementById("closeInstall");
+  const installIos = document.getElementById("installIos");
+  const installAndroid = document.getElementById("installAndroid");
+  const installDesktop = document.getElementById("installDesktop");
+  const installButtons = [...document.querySelectorAll(".install-button")];
+
+  const userAgent = navigator.userAgent || "";
+  const isIosDevice =
+    /iPad|iPhone|iPod/.test(userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroidDevice = /Android/.test(userAgent);
+  const standaloneMedia = window.matchMedia("(display-mode: standalone)");
+  let deferredInstallPrompt = null;
+
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const berlinDate = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/Berlin",
@@ -386,6 +401,47 @@
     factInfoText.textContent =
       `Ein Schultag zählt in dieser Rechnung mit ${zahlFormat.format(MINUTEN_PRO_SCHULTAG)} Minuten${zusatz}. ` +
       `Die Zahl wird abgerundet: verbleibende Schultage × ${zahlFormat.format(MINUTEN_PRO_SCHULTAG)} Minuten geteilt durch die Dauer des Fun-Facts.`;
+  }
+
+  function isStandaloneApp() {
+    return window.navigator.standalone === true || standaloneMedia.matches;
+  }
+
+  function updateInstallVisibility() {
+    const canInstall = (isIosDevice || isAndroidDevice) && !isStandaloneApp();
+
+    for (const button of installButtons) {
+      button.hidden = !canInstall;
+    }
+
+    if (!canInstall && installDialog.open) installDialog.close();
+  }
+
+  function showInstallGuide() {
+    installIos.hidden = !isIosDevice;
+    installAndroid.hidden = !isAndroidDevice;
+    installDesktop.hidden = isIosDevice || isAndroidDevice;
+
+    if (!installDialog.open) installDialog.showModal();
+  }
+
+  async function handleInstallClick() {
+    if (deferredInstallPrompt) {
+      const promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+
+      promptEvent.prompt();
+
+      try {
+        const choice = await promptEvent.userChoice;
+        if (choice && choice.outcome === "accepted") updateInstallVisibility();
+      } catch {
+        // Der Installationsdialog des Browsers kann jederzeit geschlossen werden.
+      }
+      return;
+    }
+
+    showInstallGuide();
   }
 
   function isSchoolDay(day, data) {
@@ -775,6 +831,7 @@
     applyDateLimits();
     updateDataStand();
     renderFactInfo();
+    updateInstallVisibility();
     void loadIndex();
 
     const saved = readSetupCookie();
@@ -886,6 +943,30 @@
       if (!setupView.hidden) stateSelect.focus({ preventScroll: true });
     }, 0);
   });
+
+  for (const button of installButtons) {
+    button.addEventListener("click", handleInstallClick);
+  }
+
+  closeInstall.addEventListener("click", () => {
+    installDialog.close();
+  });
+
+  installDialog.addEventListener("click", (event) => {
+    if (event.target === installDialog) installDialog.close();
+  });
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+  });
+
+  window.addEventListener("appinstalled", updateInstallVisibility);
+  window.addEventListener("pageshow", updateInstallVisibility);
+
+  if (typeof standaloneMedia.addEventListener === "function") {
+    standaloneMedia.addEventListener("change", updateInstallVisibility);
+  }
 
   window.setInterval(() => {
     if (!countdownView.hidden && activeData) renderCountdown();
