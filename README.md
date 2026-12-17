@@ -14,7 +14,7 @@ Unter der großen Tageszahl erscheint außerdem ein Fun-Fact mit einem lockeren 
 
 ## Hosting
 
-Die App ist eine statische Website ohne Build-Schritt. GitHub Pages kann direkt aus dem Branch `main` und dem Ordner `/` veröffentlichen.
+Die App ist eine statische Website ohne Build-Schritt. Einmal unter **Settings → Pages → Deploy from a branch → main / (root)** aktivieren; danach veröffentlicht GitHub Pages die Website automatisch unter `https://jsee3.github.io/schultage-countdown-public/`.
 
 ## Datenquelle
 
