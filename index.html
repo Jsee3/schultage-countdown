@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Schultage Countdown</title>
+  <meta name="description" content="Countdown der Schultage bis zu deinem letzten Schultag. Ferien und Feiertage werden automatisch für dein Bundesland geladen.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf0e9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101318">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Schultage">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preload" href="assets/fonts/instrument-sans-700.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <section class="setup-view" id="setupView" aria-labelledby="setupTitle">
+      <header class="topbar">
+        <span class="state-mark" id="setupMark">DE</span>
+        <button class="back-button" id="cancelSetup" type="button" hidden>Zurück</button>
+      </header>
+
+      <div class="setup-inner">
+        <h1 id="setupTitle">Letzter Schultag</h1>
+
+        <form class="setup-form" id="setupForm" novalidate>
+          <div class="field">
+            <label class="field-label" for="stateSelect">Bundesland</label>
+            <div class="select-wrap">
+              <select id="stateSelect" name="state" required>
+                <option value="" selected disabled>Bundesland wählen</option>
+                <option value="BW">Baden-Württemberg</option>
+                <option value="BY">Bayern</option>
+                <option value="BE">Berlin</option>
+                <option value="BB">Brandenburg</option>
+                <option value="HB">Bremen</option>
+                <option value="HH">Hamburg</option>
+                <option value="HE">Hessen</option>
+                <option value="MV">Mecklenburg-Vorpommern</option>
+                <option value="NI">Niedersachsen</option>
+                <option value="NW">Nordrhein-Westfalen</option>
+                <option value="RP">Rheinland-Pfalz</option>
+                <option value="SL">Saarland</option>
+                <option value="SN">Sachsen</option>
+                <option value="ST">Sachsen-Anhalt</option>
+                <option value="SH">Schleswig-Holstein</option>
+                <option value="TH">Thüringen</option>
+              </select>
+              <svg class="chevron" viewBox="0 0 14 8" aria-hidden="true" focusable="false">
+                <path d="M1 1.5 7 6.5l6-5"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="dateInput">Datum</label>
+            <div class="date-wrap" id="dateWrap">
+              <input id="dateInput" name="date" type="date" lang="de" required>
+              <span class="date-placeholder" aria-hidden="true">Datum wählen</span>
+              <svg class="date-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+                <rect x="2.25" y="3.75" width="13.5" height="12" rx="1.5"/>
+                <path d="M2.25 7.25h13.5M6 2.25v3M12 2.25v3"/>
+              </svg>
+            </div>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <button class="start-button" id="startButton" type="submit" disabled>Countdown starten</button>
+        </form>
+
+        <p class="setup-source">Schulferien-Daten: <a href="https://schulferiendaten.de/" target="_blank" rel="noopener">schulferiendaten.de</a></p>
+      </div>
+    </section>
+
+    <section class="countdown-view" id="countdownView" aria-labelledby="liveSummary" hidden>
+      <header class="topbar">
+        <span class="state-mark" id="stateMark">DE</span>
+        <button class="info-button" id="infoButton" type="button" aria-label="So wird gezählt" aria-haspopup="dialog" aria-controls="infoDialog" aria-expanded="false">
+          <span aria-hidden="true">i</span>
+        </button>
+      </header>
+
+      <main class="stage">
+        <p class="eyebrow" id="preLabel" aria-hidden="true">noch</p>
+        <div class="number-wrap" aria-hidden="true">
+          <span class="number" id="dayCount">–</span>
+        </div>
+        <p class="unit" id="unitLabel" aria-hidden="true">Schultage</p>
+
+        <div class="fact" id="factBlock" hidden>
+          <p class="fact-copy" id="factCopy" aria-live="polite" aria-atomic="true">
+            <span class="fact-lead">In dieser Zeit könntest du</span>
+            <strong class="fact-amount" id="factAmount">45×</strong>
+            <span class="fact-action" id="factAction">eine IKEA-MALM-Kommode mit 4 Schubladen allein aufbauen</span><sup class="fact-star" aria-hidden="true">*</sup>
+          </p>
+          <button class="fact-refresh" id="factRefresh" type="button" aria-label="Neuen Fun-Fact anzeigen">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 11a8.1 8.1 0 0 0-14.9-4.2L3 9"/>
+              <path d="M3 4v5h5"/>
+              <path d="M4 13a8.1 8.1 0 0 0 14.9 4.2L21 15"/>
+              <path d="M21 20v-5h-5"/>
+            </svg>
+          </button>
+        </div>
+      </main>
+
+      <p class="sr-only" id="liveSummary" role="status" aria-atomic="true"></p>
+
+      <footer class="foot">
+        <p class="target" id="targetLine">
+          <span class="target-prefix" id="targetPrefix">bis</span>
+          <time id="targetDate" datetime="">…</time>
+        </p>
+      </footer>
+    </section>
+  </div>
+
+  <dialog class="info-dialog" id="infoDialog" aria-labelledby="infoTitle" aria-describedby="infoLead">
+    <article class="sheet">
+      <header class="sheet-header">
+        <h2 id="infoTitle">So wird gezählt</h2>
+        <button class="close-button" id="closeInfo" type="button" aria-label="Schließen">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="M4 4l12 12M16 4L4 16"/>
+          </svg>
+        </button>
+      </header>
+
+      <p class="lead" id="infoLead">Die Zahl zeigt die Schultage bis zu deinem letzten Schultag. Wochenenden, Ferien und gesetzliche Feiertage zählen nicht mit.</p>
+      <p id="infoRules">Ferien und Feiertage werden automatisch für dein Bundesland geladen. Schulinterne bewegliche Ferientage sind nicht berücksichtigt.</p>
+      <p class="last">Am Zieltag steht die 0.</p>
+      <p class="fact-info"><span class="fact-info-star" aria-hidden="true">*</span> <span id="factInfoText">Ein Schultag zählt in dieser Rechnung mit 270 Minuten, also 6 Unterrichtsstunden à 45 Minuten. Die Zahl wird abgerundet: verbleibende Schultage × 270 Minuten geteilt durch die Dauer des Fun-Facts.</span></p>
+
+      <button class="edit-button" id="editSetup" type="button">Datum &amp; Bundesland ändern</button>
+
+      <p class="source"><a href="https://schulferiendaten.de/" target="_blank" rel="noopener">Schulferien-Daten: schulferiendaten.de</a><span id="dataStand"></span></p>
+    </article>
+  </dialog>
+
+  <script src="facts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Schultage Countdown",
+  "short_name": "Schultage",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf0e9",
+  "theme_color": "#edf0e9"
+}
